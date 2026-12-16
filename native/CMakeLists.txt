@@ -4,8 +4,6 @@ project(portman_native_core LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
-
 if(NOT DEFINED PSPRECOMP_SOURCE_DIR OR PSPRECOMP_SOURCE_DIR STREQUAL "")
     message(FATAL_ERROR
         "Set PSPRECOMP_SOURCE_DIR to the pinned psprecomp source directory.")
