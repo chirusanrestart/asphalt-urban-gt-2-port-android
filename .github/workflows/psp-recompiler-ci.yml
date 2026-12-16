@@ -42,6 +42,18 @@ jobs:
       - name: Run upstream synthetic test suite
         run: ctest --test-dir .ci/psprecomp/build --output-on-failure
 
+      - name: Configure PortMan native core
+        run: |
+          cmake -S native -B build/native \
+            -DPSPRECOMP_SOURCE_DIR="$GITHUB_WORKSPACE/.ci/psprecomp" \
+            -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build PortMan native core
+        run: cmake --build build/native --parallel 2
+
+      - name: Test PortMan native core
+        run: ctest --test-dir build/native --output-on-failure
+
       - name: Record toolchain revision
         run: |
           git -C .ci/psprecomp rev-parse HEAD
