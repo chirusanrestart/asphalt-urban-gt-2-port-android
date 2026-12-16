@@ -12,9 +12,15 @@ port of the European PSP release **ULES00719**.
 
 ## Current status
 
-The repository is being initialized. The first automated workflow builds and
-tests the pinned upstream PSP static-recompilation toolkit. This is a toolchain
-baseline, **not yet a game build** and not proof that the game runs on Android.
+The repository now has an initial host-buildable native core. It initializes
+the Allegrex CPU state and PSP memory map, links the pinned upstream runtime as
+a static library, and has a smoke test for PSP RAM access. CI builds and tests
+this core alongside the upstream toolkit.
+
+This is still **not a game build**: no Asphalt game instructions have been
+recompiled and no Android APK or native ABI build is produced yet. The intended
+ahead-of-time static build model is documented in
+[docs/architecture/static-build.md](docs/architecture/static-build.md).
 
 See [the initial ISO analysis](docs/analysis/initial-iso-report.md) for the
 recorded disc identity and the next verification steps.
