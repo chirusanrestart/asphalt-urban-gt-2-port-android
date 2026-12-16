@@ -1,0 +1,52 @@
+# Proprietary game images and archives
+*.zip
+*.7z
+*.rar
+*.iso
+*.cso
+*.chd
+*.dax
+*.pbp
+*.PBP
+*.prx
+*.PRX
+EBOOT.BIN
+BOOT.BIN
+DATA.PSP
+DATA.PSAR
+
+# Generated recompilation output
+*_funcs.h
+*_funcs_[0-9][0-9][0-9].c
+*_imports.c
+*_register.c
+/generated/
+/recompiled/
+
+# Native build outputs
+/build/
+/out/
+/.gradle/
+/.cxx/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# PSP crypto keys and local analysis inputs
+/keys/
+/roms/
+/private/
+/local-inputs/
+
+# Local tooling and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
