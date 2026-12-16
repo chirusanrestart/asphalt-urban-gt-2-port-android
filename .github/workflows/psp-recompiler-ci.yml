@@ -1,0 +1,49 @@
+name: PSP recompiler toolchain CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: psp-recompiler-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build upstream toolchain and run tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out this project
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check out pinned PSP recompiler
+        uses: actions/checkout@v7
+        with:
+          repository: sp00nznet/psprecomp
+          ref: 0ad357fed8fd4a59226034ff6e61aaba2a0d27bb
+          path: .ci/psprecomp
+          persist-credentials: false
+
+      - name: Configure CMake
+        run: cmake -S .ci/psprecomp -B .ci/psprecomp/build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build recompiler and runtime
+        run: cmake --build .ci/psprecomp/build --parallel 2
+
+      - name: Run upstream synthetic test suite
+        run: ctest --test-dir .ci/psprecomp/build --output-on-failure
+
+      - name: Record toolchain revision
+        run: |
+          git -C .ci/psprecomp rev-parse HEAD
+          cmake --version
+          cc --version
