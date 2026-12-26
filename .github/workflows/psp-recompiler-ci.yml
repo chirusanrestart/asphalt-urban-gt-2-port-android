@@ -33,11 +33,17 @@ jobs:
           path: .ci/psprecomp
           persist-credentials: false
 
+      - name: Restore CMake build cache
+        uses: actions/cache@v4
+        with:
+          path: .ci/psprecomp/build
+          key: ${{ runner.os }}-psprecomp-0ad357fed8fd4a59226034ff6e61aaba2a0d27bb-release
+
       - name: Configure CMake
         run: cmake -S .ci/psprecomp -B .ci/psprecomp/build -DCMAKE_BUILD_TYPE=Release
 
       - name: Build recompiler and runtime
-        run: cmake --build .ci/psprecomp/build --parallel 2
+        run: cmake --build .ci/psprecomp/build --parallel "$(nproc)"
 
       - name: Run upstream synthetic test suite
         run: ctest --test-dir .ci/psprecomp/build --output-on-failure
